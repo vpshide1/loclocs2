@@ -1,94 +1,179 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="vi">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2685.4">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Stock Analyzer 2026 - Vietnam Market</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+        .glass { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(10px); }
+    </style>
 </head>
-<body>
-<p class="p1">&lt;!DOCTYPE html&gt;</p>
-<p class="p1">&lt;html lang="vi"&gt;</p>
-<p class="p1">&lt;head&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Phân tích Kỹ thuật với Gemini &amp; TradingView&lt;/title&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
-<p class="p1">&lt;/head&gt;</p>
-<p class="p1">&lt;body class="bg-gray-900 text-white p-5"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="max-w-6xl mx-auto"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;h1 class="text-3xl font-bold mb-5 text-blue-400"&gt;AI Technical Analysis Terminal&lt;/h1&gt;</p>
-<p class="p2"><span class="Apple-converted-space">        </span></p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- TradingView Widget --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="grid grid-cols-1 lg:grid-cols-3 gap-6"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="lg:col-span-2 bg-gray-800 p-4 rounded-lg shadow-xl" style="height: 500px;"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="tradingview_widget" class="h-full"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Gemini AI Box --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="bg-gray-800 p-6 rounded-lg shadow-xl border border-gray-700"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;h2 class="text-xl font-semibold mb-4 flex items-center"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="mr-2"&gt;🤖&lt;/span&gt; Gemini AI Assistant</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;input id="apiKey" type="password" placeholder="Dán Gemini API Key vào đây" class="w-full p-2 mb-4 bg-gray-700 rounded border border-gray-600"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;textarea id="analysisPrompt" class="w-full p-2 h-32 bg-gray-700 rounded border border-gray-600 mb-4" placeholder="Nhập câu hỏi về thị trường..."&gt;&lt;/textarea&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="askGemini()" class="w-full bg-blue-600 hover:bg-blue-700 p-2 rounded font-bold transition"&gt;Phân tích ngay&lt;/button&gt;</p>
-<p class="p2"><span class="Apple-converted-space">                </span></p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="aiResponse" class="mt-4 text-sm text-gray-300 overflow-y-auto max-h-40 p-2 bg-gray-900 rounded"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>Kết quả phân tích sẽ hiển thị tại đây...</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Scripts --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;script type="text/javascript" src="https://s3.tradingview.com"&gt;&lt;/script&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>// Khởi tạo biểu đồ TradingView</p>
-<p class="p1"><span class="Apple-converted-space">        </span>new TradingView.widget({</p>
-<p class="p1"><span class="Apple-converted-space">            </span>"autosize": true,</p>
-<p class="p1"><span class="Apple-converted-space">            </span>"symbol": "BINANCE:BTCUSDT",</p>
-<p class="p1"><span class="Apple-converted-space">            </span>"interval": "D",</p>
-<p class="p1"><span class="Apple-converted-space">            </span>"timezone": "Etc/UTC",</p>
-<p class="p1"><span class="Apple-converted-space">            </span>"theme": "dark",</p>
-<p class="p1"><span class="Apple-converted-space">            </span>"style": "1",</p>
-<p class="p1"><span class="Apple-converted-space">            </span>"locale": "vi",</p>
-<p class="p1"><span class="Apple-converted-space">            </span>"container_id": "tradingview_widget",</p>
-<p class="p1"><span class="Apple-converted-space">            </span>"hide_side_toolbar": false,</p>
-<p class="p1"><span class="Apple-converted-space">            </span>"allow_symbol_change": true,</p>
-<p class="p1"><span class="Apple-converted-space">            </span>"details": true,</p>
-<p class="p1"><span class="Apple-converted-space">            </span>"calendar": true</p>
-<p class="p1"><span class="Apple-converted-space">        </span>});</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>// Hàm gọi Gemini API</p>
-<p class="p1"><span class="Apple-converted-space">        </span>async function askGemini() {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const key = document.getElementById('apiKey').value;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const prompt = document.getElementById('analysisPrompt').value;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const responseDiv = document.getElementById('aiResponse');</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>if (!key) return alert("Vui lòng nhập API Key!");</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>responseDiv.innerText = "Đang phân tích dữ liệu...";</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>try {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>const response = await fetch(`https://generativelanguage.googleapis.com{key}`, {</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>method: 'POST',</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>body: JSON.stringify({</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>contents: [{ parts: [{ text: `Bạn là chuyên gia tài chính. Hãy phân tích dựa trên yêu cầu sau: ${prompt}` }] }]</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>})</p>
-<p class="p1"><span class="Apple-converted-space">                </span>});</p>
-<p class="p1"><span class="Apple-converted-space">                </span>const data = await response.json();</p>
-<p class="p1"><span class="Apple-converted-space">                </span>responseDiv.innerText = data.candidates[0].content.parts[0].text;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>} catch (error) {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>responseDiv.innerText = "Lỗi: Không thể kết nối API. Kiểm tra lại Key hoặc mạng.";</p>
-<p class="p1"><span class="Apple-converted-space">            </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
-<p class="p1">&lt;/body&gt;</p>
-<p class="p1">&lt;/html&gt;</p>
+<body class="bg-[#0b0f1a] text-gray-200 min-h-screen font-sans">
+
+    <div class="max-w-[1600px] mx-auto p-4">
+        <!-- Header -->
+        <header class="flex flex-col lg:flex-row justify-between items-center mb-6 gap-4 border-b border-gray-800 pb-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-blue-600 p-2 rounded-lg shadow-lg shadow-blue-500/20">
+                    <svg xmlns="http://www.w3.org" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight text-white">CHỨNG KHOÁN <span class="text-blue-500">AI PRO</span></h1>
+                    <p class="text-xs text-gray-500 font-medium uppercase tracking-widest">Dữ liệu 2026 Real-time</p>
+                </div>
+            </div>
+
+            <!-- API Key Management -->
+            <div class="flex items-center bg-gray-900/50 border border-gray-700 p-1.5 rounded-full px-4 shadow-inner">
+                <span class="text-xs font-semibold text-gray-400 mr-2 uppercase">Gemini API:</span>
+                <input id="apiKey" type="password" placeholder="Nhập Key để kích hoạt AI..." 
+                    class="bg-transparent border-none focus:ring-0 text-sm w-48 md:w-64 text-blue-400">
+                <button onclick="saveKey()" class="bg-blue-600 hover:bg-blue-700 text-xs px-4 py-1.5 rounded-full transition font-bold text-white shadow-lg shadow-blue-600/20">LƯU KEY</button>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 xl:grid-cols-4 gap-6">
+            <!-- Left: TradingView Chart -->
+            <div class="xl:col-span-3 space-y-4">
+                <div class="bg-gray-900 rounded-2xl overflow-hidden border border-gray-800 shadow-2xl h-[650px]">
+                    <div id="stock_chart" class="h-full"></div>
+                </div>
+                
+                <!-- Quick Stock Selector -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="changeStock('SSI')" class="bg-gray-800 hover:bg-gray-700 px-4 py-2 rounded-lg text-sm font-medium border border-gray-700 transition">SSI</button>
+                    <button onclick="changeStock('VIC')" class="bg-gray-800 hover:bg-gray-700 px-4 py-2 rounded-lg text-sm font-medium border border-gray-700 transition">VIC</button>
+                    <button onclick="changeStock('HPG')" class="bg-gray-800 hover:bg-gray-700 px-4 py-2 rounded-lg text-sm font-medium border border-gray-700 transition">HPG</button>
+                    <button onclick="changeStock('VNM')" class="bg-gray-800 hover:bg-gray-700 px-4 py-2 rounded-lg text-sm font-medium border border-gray-700 transition">VNM</button>
+                    <button onclick="changeStock('FPT')" class="bg-gray-800 hover:bg-gray-700 px-4 py-2 rounded-lg text-sm font-medium border border-gray-700 transition">FPT</button>
+                </div>
+            </div>
+
+            <!-- Right: AI Analysis Panel -->
+            <div class="xl:col-span-1 flex flex-col gap-6">
+                <div class="bg-[#161b2a] p-6 rounded-2xl border border-blue-900/30 shadow-xl flex flex-col h-full min-h-[600px]">
+                    <div class="flex items-center gap-2 mb-6">
+                        <span class="relative flex h-3 w-3">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-blue-500"></span>
+                        </span>
+                        <h2 class="text-lg font-bold text-white">Phân tích kỹ thuật AI</h2>
+                    </div>
+
+                    <div class="flex-grow flex flex-col space-y-4">
+                        <div>
+                            <label class="text-xs text-gray-500 font-bold mb-2 block uppercase">Yêu cầu phân tích:</label>
+                            <textarea id="aiPrompt" 
+                                class="w-full p-4 bg-gray-950 rounded-xl border border-gray-700 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm outline-none transition h-40 resize-none text-gray-300"
+                                placeholder="Ví dụ: Phân tích biểu đồ HPG, tìm các vùng hỗ trợ cứng và xu hướng RSI..."></textarea>
+                        </div>
+
+                        <button onclick="askGemini()" id="btnAction"
+                            class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 py-4 rounded-xl font-extrabold text-white shadow-xl transition-all active:scale-[0.98]">
+                            BẮT ĐẦU PHÂN TÍCH
+                        </button>
+
+                        <div class="mt-4 flex-grow flex flex-col bg-gray-950/50 rounded-xl border border-gray-800 p-4">
+                            <span class="text-[10px] text-blue-500 font-black uppercase mb-3 tracking-tighter">AI Insight Report</span>
+                            <div id="aiResponse" class="text-sm leading-relaxed text-gray-400 overflow-y-auto max-h-[250px] pr-2 scroll-style">
+                                Nhập yêu cầu và nhấn nút để bắt đầu...
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <p class="mt-4 text-[10px] text-gray-600 text-center italic">Dữ liệu phân tích dựa trên thuật toán AI 2026. Chỉ mang tính chất tham khảo.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="text/javascript" src="https://s3.tradingview.com"></script>
+    <script>
+        let widget;
+
+        // Tải Key khi mở trang
+        window.onload = function() {
+            const savedKey = localStorage.getItem('stock_gemini_key');
+            if (savedKey) document.getElementById('apiKey').value = savedKey;
+            initChart('SSI');
+        };
+
+        function saveKey() {
+            const key = document.getElementById('apiKey').value.trim();
+            localStorage.setItem('stock_gemini_key', key);
+            alert("✅ Đã lưu API Key bảo mật!");
+        }
+
+        function initChart(symbol) {
+            widget = new TradingView.widget({
+                "autosize": true,
+                "symbol": `HOSE:${symbol}`,
+                "interval": "D",
+                "timezone": "Asia/Ho_Chi_Minh",
+                "theme": "dark",
+                "style": "1",
+                "locale": "vi",
+                "container_id": "stock_chart",
+                "hide_side_toolbar": false,
+                "allow_symbol_change": true,
+                "details": true,
+                "studies": [
+                    "RSI@tv-basicstudies",
+                    "MASimple@tv-basicstudies"
+                ]
+            });
+        }
+
+        function changeStock(symbol) {
+            initChart(symbol);
+        }
+
+        async function askGemini() {
+            const key = document.getElementById('apiKey').value.trim();
+            const prompt = document.getElementById('aiPrompt').value;
+            const responseDiv = document.getElementById('aiResponse');
+            const btn = document.getElementById('btnAction');
+
+            if (!key) return alert("Vui lòng nhập Gemini API Key!");
+            if (!prompt) return alert("Vui lòng nhập nội dung phân tích!");
+
+            btn.disabled = true;
+            btn.innerText = "ĐANG XỬ LÝ DỮ LIỆU...";
+            responseDiv.innerText = "Hệ thống AI đang quét biểu đồ và dữ liệu...";
+
+            try {
+                const response = await fetch(`https://generativelanguage.googleapis.com{key}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ 
+                            parts: [{ 
+                                text: `Đóng vai chuyên gia phân tích kỹ thuật chứng khoán chuyên nghiệp. Hãy trả lời ngắn gọn, súc tích bằng tiếng Việt cho câu hỏi: ${prompt}` 
+                            }] 
+                        }]
+                    })
+                });
+
+                const data = await response.json();
+                if (data.candidates) {
+                    responseDiv.innerText = data.candidates[0].content.parts[0].text;
+                } else {
+                    responseDiv.innerText = "Lỗi: Không thể lấy dữ liệu AI. Kiểm tra lại Key của bạn.";
+                }
+            } catch (error) {
+                responseDiv.innerText = "Lỗi kết nối. Vui lòng kiểm tra API Key hoặc kết nối mạng.";
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "BẮT ĐẦU PHÂN TÍCH";
+            }
+        }
+    </script>
 </body>
 </html>
